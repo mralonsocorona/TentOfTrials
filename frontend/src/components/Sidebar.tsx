@@ -9,7 +9,7 @@ const sidebarSections = [
   {
     title: 'Overview',
     items: [
-      { label: 'Dashboard', path: '/', icon: '📊' },
+      { label: 'Dashboard', path: '/',          icon: '📊' },
       { label: 'Analytics', path: '/analytics', icon: '📈' },
     ],
   },
@@ -17,36 +17,44 @@ const sidebarSections = [
     title: 'Management',
     items: [
       { label: 'Settings', path: '/settings', icon: '⚙️' },
-      { label: 'Users', path: '/users', icon: '👥' },
-      { label: 'Logs', path: '/logs', icon: '📋' },
+      { label: 'Users',    path: '/users',    icon: '👥' },
+      { label: 'Logs',     path: '/logs',     icon: '📋' },
     ],
   },
   {
     title: 'System',
     items: [
-      { label: 'Health', path: '/health', icon: '❤️' },
+      { label: 'Health',  path: '/health',  icon: '❤️' },
       { label: 'Metrics', path: '/metrics', icon: '📏' },
-      { label: 'Traces', path: '/traces', icon: '🔍' },
+      { label: 'Traces',  path: '/traces',  icon: '🔍' },
     ],
   },
 ];
 
 const Sidebar: React.FC<SidebarProps> = ({ isOpen }) => {
   return (
-    <aside className={`app-sidebar ${isOpen ? 'open' : 'closed'}`}>
+    <aside
+      className={`app-sidebar ${isOpen ? 'open' : 'closed'}`}
+      aria-label="Site navigation"
+      aria-hidden={!isOpen}
+    >
       {sidebarSections.map((section) => (
         <div key={section.title} className="sidebar-section">
-          <h3 className="sidebar-section-title">{section.title}</h3>
-          <ul className="sidebar-nav">
+          <p className="sidebar-section-title">{section.title}</p>
+          <ul className="sidebar-nav" role="list">
             {section.items.map((item) => (
               <li key={item.path}>
                 <NavLink
                   to={item.path}
+                  end={item.path === '/'}
                   className={({ isActive }) =>
-                    `sidebar-link ${isActive ? 'active' : ''}`
+                    `sidebar-link${isActive ? ' active' : ''}`
                   }
+                  tabIndex={isOpen ? 0 : -1}
                 >
-                  <span className="sidebar-icon">{item.icon}</span>
+                  <span className="sidebar-icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
                   <span className="sidebar-label">{item.label}</span>
                 </NavLink>
               </li>

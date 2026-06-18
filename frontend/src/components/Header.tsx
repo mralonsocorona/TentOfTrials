@@ -1,4 +1,5 @@
 import React from 'react';
+import { NavLink } from 'react-router-dom';
 import { useAppStore } from '../store';
 
 interface HeaderProps {
@@ -13,7 +14,6 @@ const navItems = [
 
 const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
   const user = useAppStore((state) => state.user);
-  const currentPath = window.location.pathname;
 
   return (
     <header className="app-header">
@@ -22,30 +22,32 @@ const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
           className="menu-toggle"
           onClick={onMenuToggle}
           aria-label="Toggle sidebar"
+          type="button"
         >
           <span className="menu-icon" />
         </button>
-        <h1 className="app-title">Tent of Trials</h1>
+        <span className="app-title">Tent of Trials</span>
       </div>
 
-      <nav className="header-nav">
+      <nav className="header-nav" aria-label="Primary navigation">
         {navItems.map((item) => (
-          <a
+          <NavLink
             key={item.path}
-            href={item.path}
-            className={`nav-link ${currentPath === item.path ? 'active' : ''}`}
+            to={item.path}
+            end={item.path === '/'}
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
           >
             {item.label}
-          </a>
+          </NavLink>
         ))}
       </nav>
 
       <div className="header-right">
-        <div className="user-info">
-          <span className="user-avatar">
-            {user?.username?.charAt(0).toUpperCase() || '?'}
+        <div className="user-info" role="button" tabIndex={0} aria-label="User menu">
+          <span className="user-avatar" aria-hidden="true">
+            {user?.username?.charAt(0).toUpperCase() ?? '?'}
           </span>
-          <span className="user-name">{user?.username || 'Guest'}</span>
+          <span className="user-name">{user?.username ?? 'Guest'}</span>
         </div>
       </div>
     </header>
